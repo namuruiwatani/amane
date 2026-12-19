@@ -21,12 +21,14 @@ export interface R2ManifestResult {
   fetchedAt: number;
 }
 
+const BASE_URL = import.meta.env.BASE_URL || "/";
+
 export const ARTWORK_ASSETS = {
-  heroCharacter: "/src/assets/images/amane_muse_hero_1797626092853.jpg",
-  heroCharacterHalf: "/src/assets/images/amane_muse_half_1797627279521.jpg",
-  heroCharacterClosed: "/src/assets/images/amane_muse_closed_1797627279677.jpg",
-  floraBranch: "/src/assets/images/amane_flora_branch_1797626092134.jpg",
-  swallowA: "/src/assets/images/amane_swallow_a_1797627279192.jpg",
-  swallowB: "/src/assets/images/amane_swallow_b_1797627278951.jpg",
-  shardsOrbit: "/src/assets/images/amane_shards_orbit_1797626093511.jpg",
+  heroCharacter: `${BASE_URL}src/assets/images/amane_muse_hero_1797626092853.jpg`,
+  heroCharacterHalf: `${BASE_URL}src/assets/images/amane_muse_half_1797627279521.jpg`,
+  heroCharacterClosed: `${BASE_URL}src/assets/images/amane_muse_closed_1797627279677.jpg`,
+  floraBranch: `${BASE_URL}src/assets/images/amane_flora_branch_1797626092134.jpg`,
+  swallowA: `${BASE_URL}src/assets/images/amane_swallow_a_1797627279192.jpg`,
+  swallowB: `${BASE_URL}src/assets/images/amane_swallow_b_1797627278951.jpg`,
+  shardsOrbit: `${BASE_URL}src/assets/images/amane_shards_orbit_1797626093511.jpg`,
 } as const;
