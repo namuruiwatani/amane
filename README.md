@@ -1,6 +1,5 @@
 <div align="center">
-  <img src=".github/assets/amane-hero.png" width="280" alt="AMANE" />
-  <h1>AMANE</h1>
+  <img src=".github/assets/amane-hero-banner.png" width="760" alt="AMANE" />
   <p>雨音 — Interactive WebGL audio space &amp; editorial music player.</p>
   <p>
     <a href="https://namuruiwatani.github.io/amane/" target="_blank"><strong>Live Site</strong></a>
