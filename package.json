@@ -1,0 +1,15 @@
+{
+  "name": "amane",
+  "private": true,
+  "version": "1.0.0",
+  "author": "Namuru Iwatani",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx server.ts",
+    "start": "node server.ts",
+    "build": "vite build",
+    "preview": "vite preview",
+    "clean": "rm -rf dist server.js",
+    "lint": "tsc --noEmit"
+  }
+}
