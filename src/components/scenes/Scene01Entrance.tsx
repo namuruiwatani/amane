@@ -364,10 +364,10 @@ export const Scene01Entrance = memo(function Scene01Entrance({
           <div
             ref={reflectionRef}
             aria-hidden="true"
-            className="absolute top-[calc(100%+0.45rem)] left-0 right-0 flex justify-center items-center px-2 sm:px-4 origin-top reflection-mask"
+            className="absolute top-[calc(100%+0.45rem)] left-0 right-0 flex justify-center items-center px-2 sm:px-4 origin-top reflection-mask sm:blur-[1.2px]"
             style={{
               transform: "scaleY(-1.12)",
-              filter: "blur(1.2px)",
+              willChange: "transform",
             }}
           >
             <span

@@ -128,10 +128,15 @@ export function WebGLAtmosphere({
     }
 
     const isSoftwareGl = caps.software;
+    const getPixelRatio = () => {
+      if (isSoftwareGl) return 1;
+      const isMobile =
+        window.matchMedia("(pointer: coarse)").matches ||
+        window.innerWidth < 768;
+      return isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
+    };
     renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.setPixelRatio(
-      isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 1.5),
-    );
+    renderer.setPixelRatio(getPixelRatio());
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.domElement.style.width = "100%";
     renderer.domElement.style.height = "100%";
@@ -143,6 +148,7 @@ export function WebGLAtmosphere({
       console.warn(
         "WebGL atmosphere context lost; falling back to DOM plates.",
       );
+      renderer.domElement.style.display = "none";
       if (!disposed) {
         statusCbRef.current?.(false);
       }
@@ -193,7 +199,11 @@ export function WebGLAtmosphere({
         }
       `,
       fragmentShader: `
-        precision mediump float;
+        #ifdef GL_FRAGMENT_PRECISION_HIGH
+          precision highp float;
+        #else
+          precision mediump float;
+        #endif
         varying vec2 vUv;
 
         uniform float uTime;
@@ -452,9 +462,7 @@ export function WebGLAtmosphere({
       if (disposed) return;
       const w = window.innerWidth;
       const h = window.innerHeight;
-      renderer.setPixelRatio(
-        isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 1.5),
-      );
+      renderer.setPixelRatio(getPixelRatio());
       renderer.setSize(w, h);
       uniforms.uResolution.value.set(w, h);
     };

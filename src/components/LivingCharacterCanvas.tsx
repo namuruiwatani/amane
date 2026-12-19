@@ -122,8 +122,15 @@ export function LivingCharacterCanvas({
         return;
       }
 
+      const isMobile =
+        window.matchMedia("(pointer: coarse)").matches ||
+        window.innerWidth < 768;
       renderer.outputColorSpace = THREE.SRGBColorSpace;
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+      renderer.setPixelRatio(
+        isMobile
+          ? Math.min(window.devicePixelRatio || 1, 1.25)
+          : Math.min(window.devicePixelRatio || 1, 1.75),
+      );
       renderer.setClearColor(0x000000, 0);
       renderer.domElement.style.width = "100%";
       renderer.domElement.style.height = "100%";
@@ -135,6 +142,9 @@ export function LivingCharacterCanvas({
         console.warn(
           "Character WebGL context lost; switching to static image fallback.",
         );
+        if (renderer) {
+          renderer.domElement.style.display = "none";
+        }
         if (!disposed) setFallbackMode(true);
       };
       renderer.domElement.addEventListener(
@@ -196,7 +206,11 @@ export function LivingCharacterCanvas({
           }
         `,
         fragmentShader: `
-          precision mediump float;
+          #ifdef GL_FRAGMENT_PRECISION_HIGH
+            precision highp float;
+          #else
+            precision mediump float;
+          #endif
           varying vec2 vUv;
 
           uniform sampler2D uTexOpen;
